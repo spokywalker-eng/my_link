@@ -1,42 +1,40 @@
 :root {
-  --nb-bg: #fffbeb;
-  --nb-black: #0f172a;
-  --nb-white: #ffffff;
-  --nb-yellow: #fde047;
-  --nb-pink: #f472b6;
-  --nb-green: #4ade80;
-  --nb-cyan: #38bdf8;
-  --nb-purple: #a78bfa;
-  --nb-orange: #fb923c;
-  
-  --nb-border-width: 3.5px;
-  --nb-border: var(--nb-border-width) solid #0f172a;
-  --nb-shadow: 5px 5px 0px #0f172a;
-  --nb-shadow-lg: 8px 8px 0px #0f172a;
-  --nb-shadow-sm: 3px 3px 0px #0f172a;
+  /* TDS Brand Colors */
+  --tds-blue-500: #3182f6;
+  --tds-blue-600: #1b64da;
+  --tds-blue-700: #144eb3;
+  --tds-blue-50: #e8f3ff;
 
-  --accent-color: var(--nb-yellow);
-  --accent-secondary: var(--nb-pink);
-}
+  /* TDS Greyscale (Cool Neutrals) */
+  --tds-grey-900: #191f28;
+  --tds-grey-800: #333d4b;
+  --tds-grey-700: #4e5968;
+  --tds-grey-600: #6b7684;
+  --tds-grey-500: #8b95a1;
+  --tds-grey-400: #b0b8c1;
+  --tds-grey-300: #d1d6db;
+  --tds-grey-200: #e5e8eb;
+  --tds-grey-100: #f2f4f6;
+  --tds-grey-50: #f9fafb;
+  --tds-white: #ffffff;
 
-[data-theme='pink'] {
-  --accent-color: var(--nb-pink);
-  --accent-secondary: var(--nb-cyan);
-}
+  /* TDS Semantics */
+  --tds-red-500: #f04452;
+  --tds-green-500: #20c997;
+  --tds-yellow-500: #ffc107;
 
-[data-theme='green'] {
-  --accent-color: var(--nb-green);
-  --accent-secondary: var(--nb-yellow);
-}
+  /* Elevation Shadows */
+  --tds-shadow-1: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+  --tds-shadow-2: 0 4px 14px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.03);
+  --tds-shadow-toast: 0 8px 24px rgba(0, 0, 0, 0.16);
 
-[data-theme='cyan'] {
-  --accent-color: var(--nb-cyan);
-  --accent-secondary: var(--nb-purple);
-}
-
-[data-theme='purple'] {
-  --accent-color: var(--nb-purple);
-  --accent-secondary: var(--nb-orange);
+  /* Radius Tokens */
+  --tds-radius-m: 12px;
+  --tds-radius-l: 14px;
+  --tds-radius-xl: 16px;
+  --tds-radius-2xl: 20px;
+  --tds-radius-3xl: 24px;
+  --tds-radius-full: 999px;
 }
 
 * {
@@ -49,13 +47,12 @@ html,
 body {
   width: 100%;
   height: 100%;
-  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
-  color: #0f172a;
-  background-color: var(--nb-bg);
-  background-image: radial-gradient(#cbd5e1 1.5px, transparent 1.5px);
-  background-size: 24px 24px;
+  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro", "Apple SD Gothic Neo", "Noto Sans KR", Roboto, sans-serif;
+  color: var(--tds-grey-900);
+  background-color: var(--tds-grey-100);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 a {
@@ -63,29 +60,29 @@ a {
   text-decoration: none;
 }
 
-/* Keyframes for Neobrutalism pop effects */
-@keyframes popIn {
-  0% {
-    transform: scale(0.92) translateY(10px);
+.tabular-nums {
+  font-feature-settings: "tnum";
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes fadeIn {
+  from {
     opacity: 0;
+    transform: translateY(6px);
   }
-  100% {
-    transform: scale(1) translateY(0);
+  to {
     opacity: 1;
+    transform: translateY(0);
   }
 }
 
-@keyframes shakeWiggle {
-  0%, 100% { transform: rotate(0deg); }
-  25% { transform: rotate(-3deg); }
-  75% { transform: rotate(3deg); }
-}
-
-@keyframes pulseBorder {
-  0%, 100% {
-    box-shadow: 5px 5px 0px #0f172a;
+@keyframes toastSlideUp {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 16px);
   }
-  50% {
-    box-shadow: 8px 8px 0px #0f172a;
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
   }
 }

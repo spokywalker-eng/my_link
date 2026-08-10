@@ -6,7 +6,6 @@ import styles from "./page.module.css";
 
 export default function ProfilePage() {
   const [activeTab, setActiveTab] = useState<"about" | "links" | "skills" | "projects">("about");
-  const [currentTheme, setCurrentTheme] = useState<string>("default");
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
 
@@ -24,7 +23,7 @@ export default function ProfilePage() {
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText("hong.gildong@example.com");
-    showToast("✨ 이메일 주소가 복사되었습니다!");
+    showToast("이메일 주소를 클립보드에 복사했어요");
   };
 
   const handleShareLink = () => {
@@ -35,244 +34,198 @@ export default function ProfilePage() {
       }).catch(() => {});
     } else {
       navigator.clipboard.writeText(window.location.href);
-      showToast("🔗 프로필 링크가 복사되었습니다!");
+      showToast("프로필 주소를 복사했어요");
     }
   };
 
   const handleContactSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setIsModalOpen(false);
-    showToast("🚀 메시지가 전송되었습니다!");
+    showToast("소중한 메시지를 보냈어요! 빠르게 확인할게요");
     setContactName("");
     setContactEmail("");
     setContactMessage("");
   };
 
   return (
-    <div className={styles.container} data-theme={currentTheme}>
-      {/* Decorative Neobrutalism Stickers */}
-      <div className={styles.shapeSticker1}>⚡ NEO-BRUTALISM</div>
-      <div className={styles.shapeSticker2}>🔥 2026 EDITION</div>
+    <div className={styles.container}>
+      {/* TDS Mobile App Shell */}
+      <main className={styles.appShell}>
+        {/* Top Navigation Bar */}
+        <header className={styles.topBar}>
+          <div className={styles.topTitle}>토스 프로필</div>
+          <button className={styles.topIconBtn} onClick={handleShareLink} title="공유하기">
+            ↗
+          </button>
+        </header>
 
-      {/* Neobrutalism Theme Switcher */}
-      <div className={styles.themeBar}>
-        <span className={styles.themeLabel}>Theme</span>
-        <button
-          className={`${styles.themeDot} ${currentTheme === "default" ? styles.themeDotActive : ""}`}
-          style={{ backgroundColor: "#fde047" }}
-          onClick={() => setCurrentTheme("default")}
-          title="Canary Yellow"
-        />
-        <button
-          className={`${styles.themeDot} ${currentTheme === "pink" ? styles.themeDotActive : ""}`}
-          style={{ backgroundColor: "#f472b6" }}
-          onClick={() => setCurrentTheme("pink")}
-          title="Neon Pink"
-        />
-        <button
-          className={`${styles.themeDot} ${currentTheme === "green" ? styles.themeDotActive : ""}`}
-          style={{ backgroundColor: "#4ade80" }}
-          onClick={() => setCurrentTheme("green")}
-          title="Mint Green"
-        />
-        <button
-          className={`${styles.themeDot} ${currentTheme === "cyan" ? styles.themeDotActive : ""}`}
-          style={{ backgroundColor: "#38bdf8" }}
-          onClick={() => setCurrentTheme("cyan")}
-          title="Sky Blue"
-        />
-        <button
-          className={`${styles.themeDot} ${currentTheme === "purple" ? styles.themeDotActive : ""}`}
-          style={{ backgroundColor: "#a78bfa" }}
-          onClick={() => setCurrentTheme("purple")}
-          title="Vivid Purple"
-        />
-      </div>
-
-      {/* Main Pop Card */}
-      <main className={styles.card}>
-        {/* Header Profile Section */}
-        <div className={styles.avatarSection}>
+        {/* Profile Hero Section */}
+        <section className={styles.profileHero}>
           <div className={styles.avatarWrapper}>
-            <div className={styles.avatarBorder}>
-              <Image
-                className={styles.avatar}
-                src="/avatar.jpg"
-                alt="홍길동 프로필 이미지"
-                width={128}
-                height={128}
-                priority
-              />
-            </div>
-            <div className={styles.statusSticker} title="현재 프로젝트 작업 가능">
-              <span className={styles.statusDot} />
-              <span>AVAILABLE</span>
-            </div>
+            <Image
+              className={styles.avatar}
+              src="/avatar.jpg"
+              alt="홍길동 프로필"
+              width={64}
+              height={64}
+              priority
+            />
           </div>
-
-          <div className={styles.nameHeader}>
-            <h1 className={styles.name}>홍길동</h1>
+          <div className={styles.heroText}>
+            <h1 className={styles.greeting}>홍길동이에요</h1>
+            <p className={styles.roleTag}>사용자 경험을 설계하고 정교하게 구현해요</p>
           </div>
-          
-          <div className={styles.badgeRole}>⚡ FRONTEND & UI DEVELOPER</div>
-          
-          <p className={styles.shortBio}>
-            과감한 시각적 대비와 명확한 사용자 경험을 추구합니다. 코드로 생각을 현실화하는 과정을 즐깁니다!
-          </p>
-        </div>
+        </section>
 
-        {/* Navigation Tabs */}
-        <div className={styles.navTabs}>
+        {/* TDS Segmented Control Tabs */}
+        <nav className={styles.segmentedControl}>
           <button
-            className={`${styles.tabBtn} ${activeTab === "about" ? styles.activeTab : ""}`}
+            className={`${styles.segmentedTab} ${activeTab === "about" ? styles.activeTab : ""}`}
             onClick={() => setActiveTab("about")}
           >
-            <span>👤 소개</span>
+            소개
           </button>
           <button
-            className={`${styles.tabBtn} ${activeTab === "links" ? styles.activeTab : ""}`}
+            className={`${styles.segmentedTab} ${activeTab === "links" ? styles.activeTab : ""}`}
             onClick={() => setActiveTab("links")}
           >
-            <span>🔗 링크</span>
+            링크
           </button>
           <button
-            className={`${styles.tabBtn} ${activeTab === "skills" ? styles.activeTab : ""}`}
+            className={`${styles.segmentedTab} ${activeTab === "skills" ? styles.activeTab : ""}`}
             onClick={() => setActiveTab("skills")}
           >
-            <span>⚡ 기술</span>
+            기술
           </button>
           <button
-            className={`${styles.tabBtn} ${activeTab === "projects" ? styles.activeTab : ""}`}
+            className={`${styles.segmentedTab} ${activeTab === "projects" ? styles.activeTab : ""}`}
             onClick={() => setActiveTab("projects")}
           >
-            <span>💻 프로젝트</span>
+            프로젝트
           </button>
-        </div>
+        </nav>
 
         {/* Dynamic Tab Content */}
         <div className={styles.tabContent}>
           {/* TAB 1: ABOUT */}
           {activeTab === "about" && (
             <div>
-              <div className={styles.statsGrid}>
-                <div className={styles.statCard}>
-                  <div className={styles.statNumber}>3+</div>
-                  <div className={styles.statLabel}>개발 경력</div>
-                </div>
-                <div className={styles.statCard}>
-                  <div className={styles.statNumber}>18+</div>
-                  <div className={styles.statLabel}>프로젝트</div>
-                </div>
-                <div className={styles.statCard}>
-                  <div className={styles.statNumber}>100%</div>
-                  <div className={styles.statLabel}>열정 지수</div>
+              <div className={styles.cardBox}>
+                <div className={styles.cardBoxTitle}>핵심 지표</div>
+                <div className={styles.statsRow}>
+                  <div className={styles.statItem}>
+                    <span className={`${styles.statVal} tabular-nums`}>3년+</span>
+                    <span className={styles.statName}>개발 경력</span>
+                  </div>
+                  <div className={styles.statItem}>
+                    <span className={`${styles.statVal} tabular-nums`}>18개</span>
+                    <span className={styles.statName}>완료 프로젝트</span>
+                  </div>
+                  <div className={styles.statItem}>
+                    <span className={`${styles.statVal} tabular-nums`}>99%</span>
+                    <span className={styles.statName}>만족도</span>
+                  </div>
                 </div>
               </div>
 
-              <div className={styles.highlightBox}>
-                <div className={styles.highlightTitle}>
-                  💡 NEO-CREDO
-                </div>
-                <div className={styles.highlightText}>
-                  "지루하고 평범한 웹은 그만! 대담한 디자인과 빠른 성능으로 뇌리에 기억되는 경험을 만듭니다."
-                </div>
+              <div className={styles.cardBox}>
+                <div className={styles.cardBoxTitle}>개발 철학</div>
+                <p className={styles.bioParagraph}>
+                  "복잡함은 줄이고 사용자에게 가장 직관적인 경험을 전해요. 끊임없는 개선으로 가치 있는 제품을 완성하고 있어요."
+                </p>
               </div>
             </div>
           )}
 
-          {/* TAB 2: LINKS */}
+          {/* TAB 2: LINKS (TDS ListRow Pattern) */}
           {activeTab === "links" && (
-            <div className={styles.linkList}>
+            <div className={styles.listGroup}>
               <a
                 href="https://github.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className={styles.linkCard}
+                className={styles.listRow}
               >
-                <div className={styles.linkLeft}>
-                  <div className={styles.linkIcon}>🐙</div>
-                  <div className={styles.linkTextContainer}>
-                    <div className={styles.linkTitle}>GitHub</div>
-                    <div className={styles.linkSub}>github.com/gildong</div>
+                <div className={styles.listLeft}>
+                  <div className={styles.iconBadge}>🐙</div>
+                  <div className={styles.listText}>
+                    <div className={styles.listTitle}>GitHub</div>
+                    <div className={styles.listSub}>github.com/gildong</div>
                   </div>
                 </div>
-                <span className={styles.linkActionIcon}>방문 ↗</span>
+                <div className={styles.listRight}>
+                  <span className={styles.actionBadge}>방문</span>
+                  <span className={styles.chevron}>›</span>
+                </div>
               </a>
 
               <a
                 href="https://linkedin.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className={styles.linkCard}
+                className={styles.listRow}
               >
-                <div className={styles.linkLeft}>
-                  <div className={styles.linkIcon}>💼</div>
-                  <div className={styles.linkTextContainer}>
-                    <div className={styles.linkTitle}>LinkedIn</div>
-                    <div className={styles.linkSub}>linkedin.com/in/gildong</div>
+                <div className={styles.listLeft}>
+                  <div className={styles.iconBadge}>💼</div>
+                  <div className={styles.listText}>
+                    <div className={styles.listTitle}>LinkedIn</div>
+                    <div className={styles.listSub}>linkedin.com/in/gildong</div>
                   </div>
                 </div>
-                <span className={styles.linkActionIcon}>방문 ↗</span>
+                <div className={styles.listRight}>
+                  <span className={styles.actionBadge}>방문</span>
+                  <span className={styles.chevron}>›</span>
+                </div>
               </a>
 
               <a
                 href="https://velog.io"
                 target="_blank"
                 rel="noopener noreferrer"
-                className={styles.linkCard}
+                className={styles.listRow}
               >
-                <div className={styles.linkLeft}>
-                  <div className={styles.linkIcon}>📝</div>
-                  <div className={styles.linkTextContainer}>
-                    <div className={styles.linkTitle}>Tech Blog</div>
-                    <div className={styles.linkSub}>velog.io/@gildong_dev</div>
+                <div className={styles.listLeft}>
+                  <div className={styles.iconBadge}>📝</div>
+                  <div className={styles.listText}>
+                    <div className={styles.listTitle}>기술 블로그</div>
+                    <div className={styles.listSub}>velog.io/@gildong_dev</div>
                   </div>
                 </div>
-                <span className={styles.linkActionIcon}>읽기 ↗</span>
+                <div className={styles.listRight}>
+                  <span className={styles.actionBadge}>읽기</span>
+                  <span className={styles.chevron}>›</span>
+                </div>
               </a>
 
-              <div className={styles.linkCard} onClick={handleCopyEmail}>
-                <div className={styles.linkLeft}>
-                  <div className={styles.linkIcon}>✉️</div>
-                  <div className={styles.linkTextContainer}>
-                    <div className={styles.linkTitle}>Direct Email</div>
-                    <div className={styles.linkSub}>hong.gildong@example.com</div>
+              <div className={styles.listRow} onClick={handleCopyEmail}>
+                <div className={styles.listLeft}>
+                  <div className={styles.iconBadge}>✉️</div>
+                  <div className={styles.listText}>
+                    <div className={styles.listTitle}>이메일 보내기</div>
+                    <div className={styles.listSub}>hong.gildong@example.com</div>
                   </div>
                 </div>
-                <span className={styles.linkActionIcon}>복사 📋</span>
+                <div className={styles.listRight}>
+                  <span className={styles.actionBadge}>복사</span>
+                  <span className={styles.chevron}>›</span>
+                </div>
               </div>
             </div>
           )}
 
           {/* TAB 3: SKILLS */}
           {activeTab === "skills" && (
-            <div className={styles.skillContainer}>
-              <div className={styles.skillCategory}>
-                <div className={styles.categoryTitle}>Core Tech</div>
-                <div className={styles.tagGrid}>
-                  <span className={styles.skillTag}>React 19</span>
-                  <span className={styles.skillTag}>Next.js 15</span>
-                  <span className={styles.skillTag}>TypeScript</span>
-                  <span className={styles.skillTag}>Tailwind CSS</span>
-                </div>
-              </div>
-
-              <div className={styles.skillCategory}>
-                <div className={styles.categoryTitle}>Styling & UI</div>
-                <div className={styles.tagGrid}>
-                  <span className={styles.skillTag}>Neobrutalism</span>
-                  <span className={styles.skillTag}>Framer Motion</span>
-                  <span className={styles.skillTag}>CSS Modules</span>
-                  <span className={styles.skillTag}>Figma</span>
-                </div>
-              </div>
-
-              <div className={styles.skillCategory}>
-                <div className={styles.categoryTitle}>Tools</div>
-                <div className={styles.tagGrid}>
-                  <span className={styles.skillTag}>Node.js</span>
-                  <span className={styles.skillTag}>Git</span>
-                  <span className={styles.skillTag}>Vercel</span>
+            <div>
+              <div className={styles.cardBox}>
+                <div className={styles.cardBoxTitle}>주요 기술 스택</div>
+                <div className={styles.skillGrid}>
+                  <span className={`${styles.chip} ${styles.chipBrand}`}>React 19</span>
+                  <span className={`${styles.chip} ${styles.chipBrand}`}>Next.js 15</span>
+                  <span className={styles.chip}>TypeScript</span>
+                  <span className={styles.chip}>TDS (Toss Design)</span>
+                  <span className={styles.chip}>Tailwind CSS</span>
+                  <span className={styles.chip}>Node.js</span>
+                  <span className={styles.chip}>Figma</span>
                 </div>
               </div>
             </div>
@@ -280,124 +233,104 @@ export default function ProfilePage() {
 
           {/* TAB 4: PROJECTS */}
           {activeTab === "projects" && (
-            <div className={styles.projectList}>
-              <div className={styles.projectCard}>
-                <div className={styles.projectHeader}>
-                  <div className={styles.projectTitle}>Aurora Dashboard</div>
-                  <span className={styles.projectBadge}>LIVE</span>
-                </div>
-                <p className={styles.projectDesc}>
-                  실시간 인터랙티브 데이터 분석 및 커스텀 차트 대시보드 웹 서비스.
-                </p>
-                <div className={styles.projectFooter}>
-                  <div className={styles.projectTags}>
-                    <span className={styles.miniTag}>Next.js</span>
-                    <span className={styles.miniTag}>Recharts</span>
+            <div className={styles.listGroup}>
+              <div className={styles.listRow}>
+                <div className={styles.listLeft}>
+                  <div className={styles.iconBadge}>📊</div>
+                  <div className={styles.listText}>
+                    <div className={styles.listTitle}>오로라 대시보드</div>
+                    <div className={styles.listSub}>실시간 데이터 분석 및 인터랙티브 차트 서비스</div>
                   </div>
-                  <a
-                    href="https://example.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={styles.projectLinkBtn}
-                  >
-                    GO ↗
-                  </a>
+                </div>
+                <div className={styles.listRight}>
+                  <span className={styles.actionBadge}>보기</span>
+                  <span className={styles.chevron}>›</span>
                 </div>
               </div>
 
-              <div className={styles.projectCard}>
-                <div className={styles.projectHeader}>
-                  <div className={styles.projectTitle}>LinkHy Neobrutalism</div>
-                  <span className={styles.projectBadge}>NEW</span>
-                </div>
-                <p className={styles.projectDesc}>
-                  팝 컬러와 하드 쉐도우로 꾸며진 2026 트렌디 모바일 프로필 플랫폼.
-                </p>
-                <div className={styles.projectFooter}>
-                  <div className={styles.projectTags}>
-                    <span className={styles.miniTag}>React</span>
-                    <span className={styles.miniTag}>TypeScript</span>
+              <div className={styles.listRow}>
+                <div className={styles.listLeft}>
+                  <div className={styles.iconBadge}>📱</div>
+                  <div className={styles.listText}>
+                    <div className={styles.listTitle}>LinkHy 모바일 플랫폼</div>
+                    <div className={styles.listSub}>토스 디자인 시스템 기반 프로필 허브 엔진</div>
                   </div>
-                  <a
-                    href="https://github.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={styles.projectLinkBtn}
-                  >
-                    CODE ↗
-                  </a>
+                </div>
+                <div className={styles.listRight}>
+                  <span className={styles.actionBadge}>코드</span>
+                  <span className={styles.chevron}>›</span>
                 </div>
               </div>
             </div>
           )}
         </div>
 
-        {/* Primary Action Buttons */}
-        <div className={styles.actions}>
-          <button className={styles.primaryButton} onClick={() => setIsModalOpen(true)}>
-            <span>✉️ 메시지 보내기</span>
+        {/* Primary Bottom Action Row */}
+        <div className={styles.bottomActionArea}>
+          <button className={styles.primaryCTA} onClick={() => setIsModalOpen(true)}>
+            메시지 보내기
           </button>
-          <button className={styles.secondaryButton} onClick={handleShareLink}>
-            <span>🔗 공유</span>
+          <button className={styles.secondaryCTA} onClick={handleShareLink}>
+            공유
           </button>
+        </div>
+
+        {/* Footer Text */}
+        <div className={styles.footerText}>
+          © Viva Republica / Toss Design System Inspired
         </div>
       </main>
 
-      {/* Footer Text */}
-      <div className={styles.footerText}>
-        © 2026 HONG GILDONG. NEOBRUTALISM EDITION.
-      </div>
-
-      {/* Toast Notification Sticker */}
+      {/* TDS Toast Notification */}
       {toastMessage && (
         <div className={styles.toast}>
+          <div className={styles.toastCheck}>✓</div>
           <span>{toastMessage}</span>
         </div>
       )}
 
-      {/* Contact Modal */}
+      {/* TDS Bottom Sheet Modal */}
       {isModalOpen && (
         <div className={styles.modalOverlay} onClick={() => setIsModalOpen(false)}>
-          <div className={styles.modalCard} onClick={(e) => e.stopPropagation()}>
-            <div className={styles.modalTitle}>✉️ 메시지 작성</div>
-            <button className={styles.modalClose} onClick={() => setIsModalOpen(false)}>
-              ✕
-            </button>
-            <form onSubmit={handleContactSubmit}>
-              <div className={styles.inputGroup} style={{ marginBottom: "1rem" }}>
-                <label className={styles.inputLabel}>이름</label>
+          <div className={styles.bottomSheet} onClick={(e) => e.stopPropagation()}>
+            <div className={styles.sheetHeader}>
+              <div className={styles.sheetTitle}>메시지 보내기</div>
+              <button className={styles.sheetClose} onClick={() => setIsModalOpen(false)}>
+                ✕
+              </button>
+            </div>
+            <form onSubmit={handleContactSubmit} style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+              <div>
                 <input
                   type="text"
                   required
-                  placeholder="성함을 입력하세요"
+                  placeholder="성함을 입력해주세요"
                   className={styles.inputField}
                   value={contactName}
                   onChange={(e) => setContactName(e.target.value)}
                 />
               </div>
-              <div className={styles.inputGroup} style={{ marginBottom: "1rem" }}>
-                <label className={styles.inputLabel}>이메일 주소</label>
+              <div>
                 <input
                   type="email"
                   required
-                  placeholder="답장받을 이메일을 입력하세요"
+                  placeholder="답장 받으실 이메일 주소를 입력해주세요"
                   className={styles.inputField}
                   value={contactEmail}
                   onChange={(e) => setContactEmail(e.target.value)}
                 />
               </div>
-              <div className={styles.inputGroup} style={{ marginBottom: "1.25rem" }}>
-                <label className={styles.inputLabel}>내용</label>
+              <div>
                 <textarea
                   required
-                  placeholder="보내실 메시지를 자유롭게 남겨주세요."
+                  placeholder="전달하실 메시지나 제안을 편하게 남겨주세요."
                   className={styles.textareaField}
                   value={contactMessage}
                   onChange={(e) => setContactMessage(e.target.value)}
                 />
               </div>
-              <button type="submit" className={styles.submitBtn}>
-                전송하기 🚀
+              <button type="submit" className={styles.primaryCTA} style={{ marginTop: "0.5rem" }}>
+                보내기
               </button>
             </form>
           </div>

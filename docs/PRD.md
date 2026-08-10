@@ -1,9 +1,9 @@
 # 📄 링크트리 클론 서비스 "마이링크 (MyLink)" PRD (제품 기능 정의서)
 
-> **버전**: v1.2 (사용자 시나리오 보강)  
+> **버전**: v1.4 (shadcn/ui + TDS 토스 디자인 시스템 기반 구축)  
 > **작성일**: 2026년 8월 11일  
 > **상태**: 진행 중 (1단계 시연 프로필 페이지 전용)  
-> **디자인 콘셉트**: 토스 디자인 시스템 (TDS - Toss Design System) 기반  
+> **디자인 콘셉트**: shadcn/ui 기반 (TDS 토스 디자인 시스템 테마 및 HSL 토큰 적용)  
 
 ---
 
@@ -18,9 +18,9 @@
 **"마이링크 (MyLink)"**는 개인 크리에이터, 프리랜서 및 일반 사용자가 자신만의 다양한 소셜 링크 및 콘텐츠를 한 페이지에 한눈에 담아 공유할 수 있는 **감각적이고 반응형인 바이오 프로필 링크 서비스**입니다.
 
 ### 1.2 핵심 가치
-- **토스 디자인 감성 (TDS)**: 절제된 무채색 바탕에 선명한 포인트 컬러(토스 블루), 둥근 모서리 패밀리(Card & Pill)를 활용하여 정돈되고 신뢰감을 주는 최상급 UI/UX 제공
+- **shadcn/ui + 토스 디자인 감성 (TDS)**: shadcn/ui의 접근성 높은 컴포넌트 구조 위에 TDS(토스 디자인 시스템) 특유의 절제된 무채색 바탕(`grey-50/100/900`), 포인트 컬러(`blue-500 #3182F6`), 둥근 모서리 카드를 입혀 모던하고 신뢰감 있는 최상급 UI/UX 제공
 - **로컬스토리지 데이터 보존**: Zustand `persist` 미들웨어를 활용하여 백엔드 구축 없이 브라우저 내에 프로필 정보를 완전하게 보존 및 동기화
-- **완성도 높은 초기 시연**: 접속 시 즉시 토스 감성의 완성도 높은 샘플 프로필 및 링크 버튼 구성 출력
+- **완성도 높은 초기 시연**: 접속 시 즉시 감각적인 샘플 프로필 및 링크 버튼 구성 출력
 
 ---
 
@@ -78,7 +78,26 @@
 | 기능 명 | 세부 설명 | 상태 |
 | :--- | :--- | :--- |
 | **Zustand + LocalStorage** | Zustand `persist` 미들웨어를 활용하여 프로필/링크 상태를 `localStorage`에 자동 보존 | `1단계 진행` |
-| **초기 Mock 데이터 탑재** | 최초 접속 시 테스트 가능한 토스 스타일의 완성도 높은 프로필 샘플 세팅 | `1단계 진행` |
+| **초기 Mock 데이터 탑재** | 최초 접속 시 테스트 가능한 `public/data/links.json` 기반의 완성도 높은 링크 및 프로필 샘플 세팅 | `1단계 진행` |
+
+---
+
+### 4.5 📦 더미 데이터 명세 (Dummy Data Specifications)
+
+프로젝트의 초기 시연 및 백엔드 Mock API 연동을 위해 표준 JSON 스키마를 가정한 더미 데이터를 활용합니다.
+
+- **데이터 파일 경로**: [`public/data/links.json`](file:///c:/Users/mn065/Desktop/projects/my-link-hy/public/data/links.json)
+- **주요 데이터 필드 구조**:
+  - `id` (string): 개별 링크 항목 식별자 (`link-1`, `link-2` 등)
+  - `title` (string): 링크 타이틀 (예: "GitHub 프로필", "기술 개발 블로그")
+  - `description` (string): 항목 부연 설명
+  - `url` (string): 대상 주소 (웹 URL 또는 `mailto:`)
+  - `icon` (string): 아이콘 배지 이모지 (`🐙`, `💼`, `📝`, `✉️`, `📊` 등)
+  - `category` (string): 카테고리 분류 (`dev`, `social`, `contact`, `project`)
+  - `actionText` (string): 행동 라벨 ("방문", "읽기", "복사", "보기", "다운로드" 등)
+  - `isExternal` (boolean): 외부 탭 이동 여부
+  - `badge` (string | null): 강조 배지 태그 (`"추천"`, `"NEW"`, `"HOT"` 등)
+  - `displayOrder` (number): 노출 정렬 순서
 
 ---
 
@@ -101,12 +120,24 @@
 
 ---
 
-## 5. 기술 스택 (Tech Stack)
+### 5. 기술 스택 (Tech Stack)
 
 - **Front-End Framework**: Next.js (App Router) + React 19 + TypeScript
+- **Design System & Styling**: shadcn/ui + Tailwind CSS v4 (`design.md` 기반 TDS - 토스 디자인 시스템 테마 및 HSL 변수 이식, 모듈 CSS 배제 및 Tailwind CSS 전용 통일)
 - **State & Data Storage**: Zustand (with `persist` middleware) + LocalStorage API (Mock Data Fallback)
-- **Styling**: Vanilla CSS / CSS Modules (TDS Design System Tokens 기반)
-- **Icons**: Lucide React
+- **Icons**: Lucide React / Emoji
+
+### 5.1 🎨 디자인 시스템 가이드라인 (shadcn/ui + TDS)
+- **컴포넌트 베이스 & 모듈화**: 모든 UI 요소는 `shadcn/ui` 컴포넌트 프리셋(`Button`, `Badge`, `Card`) 및 단위별 재사용 컴포넌트(`ProfileHeader`, `SocialBar`, `SectionHeader`, `LinkCard`, `Toast`)로 분리하여 구축하며, 스타일링은 `page.module.css` 없이 **Tailwind CSS 유틸리티 클래스**로 통일함.
+- **컬러 팔레트**:
+  - **Primary**: Toss Blue (`#3182F6` / `hsl(214 92% 58%)`) - 화면당 하나의 주요 Action 버튼 및 강조 요소에만 제한적 적용.
+  - **Neutrals**: Cool-blue 무채색 톤 (`grey-900: #191f28`, `grey-100: #f2f4f6`, `grey-50: #f9fafb`).
+  - **Border & Line**: Hairline `1px` (`grey-200: #e5e8eb`).
+- **모서리 라운딩 (Border Radius)**:
+  - `shadcn/ui` 기본 라운딩을 TDS 스펙인 12px(Inputs), 14px(Buttons), 16px(Cards/Dialogs), 999px(Pills/Badges)로 확장 적용.
+- **카피 및 톤앤매너**:
+  - 사용자 대화형 **해요체** 존댓말 사용 ("~했어요", "~할까요?").
+  - 직관적이고 쉬운 일상어 위주의 안내 문구 제공.
 
 ---
 

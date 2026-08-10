@@ -1,6 +1,7 @@
 {
-  "name": "mylink",
+  "name": "my-link-hy",
   "version": "0.1.0",
+  "description": "Next.js 기반의 감각적이고 반응형인 개인 프로필 링크 웹 애플리케이션",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -9,6 +10,7 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "lucide-react": "^1.31.0",
     "next": "16.3.0",
     "react": "19.2.8",
     "react-dom": "19.2.8"

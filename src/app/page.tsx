@@ -191,7 +191,7 @@ export default function ProfilePage() {
               >
                 <div className={styles.linkLeft}>
                   <div className={styles.linkIcon}>🐙</div>
-                  <div>
+                  <div className={styles.linkTextContainer}>
                     <div className={styles.linkTitle}>GitHub</div>
                     <div className={styles.linkSub}>github.com/gildong</div>
                   </div>
@@ -207,7 +207,7 @@ export default function ProfilePage() {
               >
                 <div className={styles.linkLeft}>
                   <div className={styles.linkIcon}>💼</div>
-                  <div>
+                  <div className={styles.linkTextContainer}>
                     <div className={styles.linkTitle}>LinkedIn</div>
                     <div className={styles.linkSub}>linkedin.com/in/gildong</div>
                   </div>
@@ -223,7 +223,7 @@ export default function ProfilePage() {
               >
                 <div className={styles.linkLeft}>
                   <div className={styles.linkIcon}>📝</div>
-                  <div>
+                  <div className={styles.linkTextContainer}>
                     <div className={styles.linkTitle}>Tech Blog</div>
                     <div className={styles.linkSub}>velog.io/@gildong_dev</div>
                   </div>
@@ -234,7 +234,7 @@ export default function ProfilePage() {
               <div className={styles.linkCard} onClick={handleCopyEmail}>
                 <div className={styles.linkLeft}>
                   <div className={styles.linkIcon}>✉️</div>
-                  <div>
+                  <div className={styles.linkTextContainer}>
                     <div className={styles.linkTitle}>Direct Email</div>
                     <div className={styles.linkSub}>hong.gildong@example.com</div>
                   </div>

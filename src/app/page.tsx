@@ -23,13 +23,14 @@ export default function ProfilePage() {
         <h1 className={styles.name}>홍길동</h1>
 
         <p className={styles.bio}>
-          안녕하세요! 바이브 코딩을 배우고 있는 대학생입니다.
+          안녕하세요! 사용자 경험과 깨끗한 코드를 지향하는 웹 개발자입니다.
+          문제를 정의하고 해결하는 과정을 즐깁니다.
         </p>
 
         <div className={styles.badgeContainer}>
-          <span className={styles.badge}>💻 바이브 코딩</span>
-          <span className={styles.badge}>🎓 대학생</span>
-          <span className={styles.badge}>🚀 성장 중</span>
+          <span className={styles.badge}>💻 웹 개발자</span>
+          <span className={styles.badge}>⚡ Next.js & React</span>
+          <span className={styles.badge}>🚀 지속 가능한 성장</span>
         </div>
 
         <div className={styles.actions}>

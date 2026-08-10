@@ -1,46 +1,42 @@
 :root {
-  --bg-gradient: linear-gradient(135deg, #090d16 0%, #0f172a 40%, #1e1b4b 70%, #2e1065 100%);
-  --card-bg: rgba(255, 255, 255, 0.04);
-  --card-border: rgba(255, 255, 255, 0.12);
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --accent-color: #6366f1;
-  --accent-gradient: linear-gradient(135deg, #818cf8 0%, #c084fc 100%);
-  --badge-bg: rgba(99, 102, 241, 0.15);
-  --badge-border: rgba(129, 140, 248, 0.3);
-  --badge-text: #a5b4fc;
+  --nb-bg: #fffbeb;
+  --nb-black: #0f172a;
+  --nb-white: #ffffff;
+  --nb-yellow: #fde047;
+  --nb-pink: #f472b6;
+  --nb-green: #4ade80;
+  --nb-cyan: #38bdf8;
+  --nb-purple: #a78bfa;
+  --nb-orange: #fb923c;
+  
+  --nb-border-width: 3.5px;
+  --nb-border: var(--nb-border-width) solid #0f172a;
+  --nb-shadow: 5px 5px 0px #0f172a;
+  --nb-shadow-lg: 8px 8px 0px #0f172a;
+  --nb-shadow-sm: 3px 3px 0px #0f172a;
+
+  --accent-color: var(--nb-yellow);
+  --accent-secondary: var(--nb-pink);
 }
 
-[data-theme='purple'] {
-  --accent-color: #8b5cf6;
-  --accent-gradient: linear-gradient(135deg, #a78bfa 0%, #ec4899 100%);
-  --badge-bg: rgba(139, 92, 246, 0.15);
-  --badge-border: rgba(167, 139, 250, 0.3);
-  --badge-text: #c4b5fd;
+[data-theme='pink'] {
+  --accent-color: var(--nb-pink);
+  --accent-secondary: var(--nb-cyan);
 }
 
-[data-theme='emerald'] {
-  --accent-color: #10b981;
-  --accent-gradient: linear-gradient(135deg, #34d399 0%, #3b82f6 100%);
-  --badge-bg: rgba(16, 185, 129, 0.15);
-  --badge-border: rgba(52, 211, 153, 0.3);
-  --badge-text: #6ee7b7;
-}
-
-[data-theme='amber'] {
-  --accent-color: #f59e0b;
-  --accent-gradient: linear-gradient(135deg, #fbbf24 0%, #f43f5e 100%);
-  --badge-bg: rgba(245, 158, 11, 0.15);
-  --badge-border: rgba(251, 191, 36, 0.3);
-  --badge-text: #fde047;
+[data-theme='green'] {
+  --accent-color: var(--nb-green);
+  --accent-secondary: var(--nb-yellow);
 }
 
 [data-theme='cyan'] {
-  --accent-color: #06b6d4;
-  --accent-gradient: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
-  --badge-bg: rgba(6, 182, 212, 0.15);
-  --badge-border: rgba(56, 189, 248, 0.3);
-  --badge-text: #67e8f9;
+  --accent-color: var(--nb-cyan);
+  --accent-secondary: var(--nb-purple);
+}
+
+[data-theme='purple'] {
+  --accent-color: var(--nb-purple);
+  --accent-secondary: var(--nb-orange);
 }
 
 * {
@@ -54,9 +50,10 @@ body {
   width: 100%;
   height: 100%;
   font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
-  color: var(--text-primary);
-  background: var(--bg-gradient);
-  background-attachment: fixed;
+  color: #0f172a;
+  background-color: var(--nb-bg);
+  background-image: radial-gradient(#cbd5e1 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
@@ -66,55 +63,29 @@ a {
   text-decoration: none;
 }
 
-/* Global Keyframes */
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0px) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-12px) rotate(1deg);
-  }
-}
-
-@keyframes spinGradient {
+/* Keyframes for Neobrutalism pop effects */
+@keyframes popIn {
   0% {
-    transform: rotate(0deg);
+    transform: scale(0.92) translateY(10px);
+    opacity: 0;
   }
   100% {
-    transform: rotate(360deg);
+    transform: scale(1) translateY(0);
+    opacity: 1;
   }
 }
 
-@keyframes pulseGlow {
+@keyframes shakeWiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-3deg); }
+  75% { transform: rotate(3deg); }
+}
+
+@keyframes pulseBorder {
   0%, 100% {
-    opacity: 0.4;
-    transform: scale(1);
+    box-shadow: 5px 5px 0px #0f172a;
   }
   50% {
-    opacity: 0.7;
-    transform: scale(1.08);
+    box-shadow: 8px 8px 0px #0f172a;
   }
 }
-
-@keyframes toastIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px) scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-

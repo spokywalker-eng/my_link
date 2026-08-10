@@ -24,7 +24,7 @@ export default function ProfilePage() {
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText("hong.gildong@example.com");
-    showToast("✨ 이메일 주소가 클립보드에 복사되었습니다!");
+    showToast("✨ 이메일 주소가 복사되었습니다!");
   };
 
   const handleShareLink = () => {
@@ -35,14 +35,14 @@ export default function ProfilePage() {
       }).catch(() => {});
     } else {
       navigator.clipboard.writeText(window.location.href);
-      showToast("🔗 프로필 링크가 클립보드에 복사되었습니다!");
+      showToast("🔗 프로필 링크가 복사되었습니다!");
     }
   };
 
   const handleContactSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setIsModalOpen(false);
-    showToast("🚀 메시지가 성공적으로 전달되었습니다! 곧 답변드릴게요.");
+    showToast("🚀 메시지가 전송되었습니다!");
     setContactName("");
     setContactEmail("");
     setContactMessage("");
@@ -50,66 +50,74 @@ export default function ProfilePage() {
 
   return (
     <div className={styles.container} data-theme={currentTheme}>
-      {/* Background Aurora Effects */}
-      <div className={styles.auroraBg1} />
-      <div className={styles.auroraBg2} />
-      <div className={styles.auroraBg3} />
+      {/* Decorative Neobrutalism Stickers */}
+      <div className={styles.shapeSticker1}>⚡ NEO-BRUTALISM</div>
+      <div className={styles.shapeSticker2}>🔥 2026 EDITION</div>
 
-      {/* Theme Color Picker */}
+      {/* Neobrutalism Theme Switcher */}
       <div className={styles.themeBar}>
         <span className={styles.themeLabel}>Theme</span>
         <button
           className={`${styles.themeDot} ${currentTheme === "default" ? styles.themeDotActive : ""}`}
-          style={{ background: "linear-gradient(135deg, #818cf8, #c084fc)" }}
+          style={{ backgroundColor: "#fde047" }}
           onClick={() => setCurrentTheme("default")}
-          title="Indigo Purple"
+          title="Canary Yellow"
         />
         <button
-          className={`${styles.themeDot} ${currentTheme === "emerald" ? styles.themeDotActive : ""}`}
-          style={{ background: "linear-gradient(135deg, #34d399, #3b82f6)" }}
-          onClick={() => setCurrentTheme("emerald")}
-          title="Emerald Cyan"
+          className={`${styles.themeDot} ${currentTheme === "pink" ? styles.themeDotActive : ""}`}
+          style={{ backgroundColor: "#f472b6" }}
+          onClick={() => setCurrentTheme("pink")}
+          title="Neon Pink"
         />
         <button
-          className={`${styles.themeDot} ${currentTheme === "amber" ? styles.themeDotActive : ""}`}
-          style={{ background: "linear-gradient(135deg, #fbbf24, #f43f5e)" }}
-          onClick={() => setCurrentTheme("amber")}
-          title="Amber Sunset"
+          className={`${styles.themeDot} ${currentTheme === "green" ? styles.themeDotActive : ""}`}
+          style={{ backgroundColor: "#4ade80" }}
+          onClick={() => setCurrentTheme("green")}
+          title="Mint Green"
         />
         <button
           className={`${styles.themeDot} ${currentTheme === "cyan" ? styles.themeDotActive : ""}`}
-          style={{ background: "linear-gradient(135deg, #38bdf8, #818cf8)" }}
+          style={{ backgroundColor: "#38bdf8" }}
           onClick={() => setCurrentTheme("cyan")}
-          title="Cyan Sky"
+          title="Sky Blue"
+        />
+        <button
+          className={`${styles.themeDot} ${currentTheme === "purple" ? styles.themeDotActive : ""}`}
+          style={{ backgroundColor: "#a78bfa" }}
+          onClick={() => setCurrentTheme("purple")}
+          title="Vivid Purple"
         />
       </div>
 
-      {/* Main Glass Card */}
+      {/* Main Pop Card */}
       <main className={styles.card}>
         {/* Header Profile Section */}
         <div className={styles.avatarSection}>
           <div className={styles.avatarWrapper}>
-            <div className={styles.avatarRing} />
-            <div className={styles.avatarInner}>
+            <div className={styles.avatarBorder}>
               <Image
                 className={styles.avatar}
                 src="/avatar.jpg"
                 alt="홍길동 프로필 이미지"
-                width={124}
-                height={124}
+                width={128}
+                height={128}
                 priority
               />
             </div>
-            <div className={styles.statusBadge} title="현재 새로운 프로젝트 작업 중">
+            <div className={styles.statusSticker} title="현재 프로젝트 작업 가능">
               <span className={styles.statusDot} />
-              <span>Available</span>
+              <span>AVAILABLE</span>
             </div>
           </div>
 
-          <h1 className={styles.name}>홍길동</h1>
-          <div className={styles.roleTitle}>Frontend & UI/UX Developer</div>
+          <div className={styles.nameHeader}>
+            <h1 className={styles.name}>홍길동</h1>
+          </div>
+          
+          <div className={styles.badgeRole}>⚡ FRONTEND & UI DEVELOPER</div>
+          
           <p className={styles.shortBio}>
-            사용자 중심의 가치를 만드는 정교한 디자인과 확장성 있는 기술 구축에 매료되어 있습니다.
+            과감한 시각적 대비와 명확한 사용자 경험을 추구합니다. 코드로 생각을 현실화하는 과정을 즐깁니다!
           </p>
         </div>
 
@@ -149,24 +157,24 @@ export default function ProfilePage() {
               <div className={styles.statsGrid}>
                 <div className={styles.statCard}>
                   <div className={styles.statNumber}>3+</div>
-                  <div className={styles.statLabel}>개발 경력(년)</div>
+                  <div className={styles.statLabel}>개발 경력</div>
                 </div>
                 <div className={styles.statCard}>
                   <div className={styles.statNumber}>18+</div>
-                  <div className={styles.statLabel}>완료 프로젝트</div>
+                  <div className={styles.statLabel}>프로젝트</div>
                 </div>
                 <div className={styles.statCard}>
-                  <div className={styles.statNumber}>99.8%</div>
-                  <div className={styles.statLabel}>코드 커버리지</div>
+                  <div className={styles.statNumber}>100%</div>
+                  <div className={styles.statLabel}>열정 지수</div>
                 </div>
               </div>
 
               <div className={styles.highlightBox}>
                 <div className={styles.highlightTitle}>
-                  💡 핵심 철학
+                  💡 NEO-CREDO
                 </div>
                 <div className={styles.highlightText}>
-                  "단순한 코드가 아닌, 사람들의 비즈니스와 일상에 긍정적인 가치를 전하는 유려한 몰입형 인터페이스를 디자인합니다."
+                  "지루하고 평범한 웹은 그만! 대담한 디자인과 빠른 성능으로 뇌리에 기억되는 경험을 만듭니다."
                 </div>
               </div>
             </div>
@@ -188,7 +196,7 @@ export default function ProfilePage() {
                     <div className={styles.linkSub}>github.com/gildong</div>
                   </div>
                 </div>
-                <span className={styles.linkActionIcon}>↗</span>
+                <span className={styles.linkActionIcon}>방문 ↗</span>
               </a>
 
               <a
@@ -204,7 +212,7 @@ export default function ProfilePage() {
                     <div className={styles.linkSub}>linkedin.com/in/gildong</div>
                   </div>
                 </div>
-                <span className={styles.linkActionIcon}>↗</span>
+                <span className={styles.linkActionIcon}>방문 ↗</span>
               </a>
 
               <a
@@ -220,7 +228,7 @@ export default function ProfilePage() {
                     <div className={styles.linkSub}>velog.io/@gildong_dev</div>
                   </div>
                 </div>
-                <span className={styles.linkActionIcon}>↗</span>
+                <span className={styles.linkActionIcon}>읽기 ↗</span>
               </a>
 
               <div className={styles.linkCard} onClick={handleCopyEmail}>
@@ -231,7 +239,7 @@ export default function ProfilePage() {
                     <div className={styles.linkSub}>hong.gildong@example.com</div>
                   </div>
                 </div>
-                <span className={styles.linkActionIcon}>📋 복사</span>
+                <span className={styles.linkActionIcon}>복사 📋</span>
               </div>
             </div>
           )}
@@ -240,33 +248,31 @@ export default function ProfilePage() {
           {activeTab === "skills" && (
             <div className={styles.skillContainer}>
               <div className={styles.skillCategory}>
-                <div className={styles.categoryTitle}>Frontend Architecture</div>
+                <div className={styles.categoryTitle}>Core Tech</div>
                 <div className={styles.tagGrid}>
                   <span className={styles.skillTag}>React 19</span>
                   <span className={styles.skillTag}>Next.js 15</span>
                   <span className={styles.skillTag}>TypeScript</span>
                   <span className={styles.skillTag}>Tailwind CSS</span>
-                  <span className={styles.skillTag}>Zustand</span>
                 </div>
               </div>
 
               <div className={styles.skillCategory}>
-                <div className={styles.categoryTitle}>UI & Design Engineering</div>
+                <div className={styles.categoryTitle}>Styling & UI</div>
                 <div className={styles.tagGrid}>
+                  <span className={styles.skillTag}>Neobrutalism</span>
                   <span className={styles.skillTag}>Framer Motion</span>
                   <span className={styles.skillTag}>CSS Modules</span>
                   <span className={styles.skillTag}>Figma</span>
-                  <span className={styles.skillTag}>Design System</span>
                 </div>
               </div>
 
               <div className={styles.skillCategory}>
-                <div className={styles.categoryTitle}>Tooling & Backend</div>
+                <div className={styles.categoryTitle}>Tools</div>
                 <div className={styles.tagGrid}>
                   <span className={styles.skillTag}>Node.js</span>
-                  <span className={styles.skillTag}>Git / GitHub</span>
+                  <span className={styles.skillTag}>Git</span>
                   <span className={styles.skillTag}>Vercel</span>
-                  <span className={styles.skillTag}>GraphQL</span>
                 </div>
               </div>
             </div>
@@ -278,10 +284,10 @@ export default function ProfilePage() {
               <div className={styles.projectCard}>
                 <div className={styles.projectHeader}>
                   <div className={styles.projectTitle}>Aurora Dashboard</div>
-                  <span className={styles.projectBadge}>Live Service</span>
+                  <span className={styles.projectBadge}>LIVE</span>
                 </div>
                 <p className={styles.projectDesc}>
-                  실시간 오로라 데이터 분석 및 커스텀 차트 인터랙티브 대시보드 웹 플랫폼.
+                  실시간 인터랙티브 데이터 분석 및 커스텀 차트 대시보드 웹 서비스.
                 </p>
                 <div className={styles.projectFooter}>
                   <div className={styles.projectTags}>
@@ -294,18 +300,18 @@ export default function ProfilePage() {
                     rel="noopener noreferrer"
                     className={styles.projectLinkBtn}
                   >
-                    보기 ↗
+                    GO ↗
                   </a>
                 </div>
               </div>
 
               <div className={styles.projectCard}>
                 <div className={styles.projectHeader}>
-                  <div className={styles.projectTitle}>LinkHy Portfolio Engine</div>
-                  <span className={styles.projectBadge}>Open Source</span>
+                  <div className={styles.projectTitle}>LinkHy Neobrutalism</div>
+                  <span className={styles.projectBadge}>NEW</span>
                 </div>
                 <p className={styles.projectDesc}>
-                  개발자와 크리에이터를 위한 글래스모피즘 기반 스마트 올인원 모바일 링크 플랫폼.
+                  팝 컬러와 하드 쉐도우로 꾸며진 2026 트렌디 모바일 프로필 플랫폼.
                 </p>
                 <div className={styles.projectFooter}>
                   <div className={styles.projectTags}>
@@ -318,7 +324,7 @@ export default function ProfilePage() {
                     rel="noopener noreferrer"
                     className={styles.projectLinkBtn}
                   >
-                    GitHub ↗
+                    CODE ↗
                   </a>
                 </div>
               </div>
@@ -326,7 +332,7 @@ export default function ProfilePage() {
           )}
         </div>
 
-        {/* Primary Action Row */}
+        {/* Primary Action Buttons */}
         <div className={styles.actions}>
           <button className={styles.primaryButton} onClick={() => setIsModalOpen(true)}>
             <span>✉️ 메시지 보내기</span>
@@ -337,12 +343,12 @@ export default function ProfilePage() {
         </div>
       </main>
 
-      {/* Footer text */}
+      {/* Footer Text */}
       <div className={styles.footerText}>
-        © 2026 Hong Gildong. Built with Next.js & Pure CSS.
+        © 2026 HONG GILDONG. NEOBRUTALISM EDITION.
       </div>
 
-      {/* Toast Notification */}
+      {/* Toast Notification Sticker */}
       {toastMessage && (
         <div className={styles.toast}>
           <span>{toastMessage}</span>
@@ -353,7 +359,7 @@ export default function ProfilePage() {
       {isModalOpen && (
         <div className={styles.modalOverlay} onClick={() => setIsModalOpen(false)}>
           <div className={styles.modalCard} onClick={(e) => e.stopPropagation()}>
-            <div className={styles.modalTitle}>메시지 전송</div>
+            <div className={styles.modalTitle}>✉️ 메시지 작성</div>
             <button className={styles.modalClose} onClick={() => setIsModalOpen(false)}>
               ✕
             </button>
@@ -363,7 +369,7 @@ export default function ProfilePage() {
                 <input
                   type="text"
                   required
-                  placeholder="성함을 입력해주세요"
+                  placeholder="성함을 입력하세요"
                   className={styles.inputField}
                   value={contactName}
                   onChange={(e) => setContactName(e.target.value)}
@@ -374,24 +380,24 @@ export default function ProfilePage() {
                 <input
                   type="email"
                   required
-                  placeholder="답장 받으실 이메일을 입력해주세요"
+                  placeholder="답장받을 이메일을 입력하세요"
                   className={styles.inputField}
                   value={contactEmail}
                   onChange={(e) => setContactEmail(e.target.value)}
                 />
               </div>
               <div className={styles.inputGroup} style={{ marginBottom: "1.25rem" }}>
-                <label className={styles.inputLabel}>메시지 내용</label>
+                <label className={styles.inputLabel}>내용</label>
                 <textarea
                   required
-                  placeholder="전달하실 내용이나 제안을 편하게 남겨주세요."
+                  placeholder="보내실 메시지를 자유롭게 남겨주세요."
                   className={styles.textareaField}
                   value={contactMessage}
                   onChange={(e) => setContactMessage(e.target.value)}
                 />
               </div>
               <button type="submit" className={styles.submitBtn}>
-                보내기 🚀
+                전송하기 🚀
               </button>
             </form>
           </div>

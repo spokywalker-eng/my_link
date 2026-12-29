@@ -35,7 +35,7 @@ export default function Home() {
         </h1>
 
         <p className={styles.bio}>
-          안녕하세요!! 바이브 코딩을 배우고 있는 대학생입니다.
+          안녕하세요! 문제를 코드로 해결하고, 더 나은 경험을 만드는 개발자입니다.
         </p>
 
         <ul className={styles.tags} aria-label="관심사 및 소개 태그">
